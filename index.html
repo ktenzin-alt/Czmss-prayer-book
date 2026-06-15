@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Prayer Book</title>
+    <style>
+        :root {
+            --primary-color: #4a5568;
+            --accent-color: #3182ce;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Grid layout for the prayer buttons */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Style for the prayer icons/buttons */
+        .prayer-card {
+            background: var(--card-bg);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .prayer-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .prayer-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Viewer area for the active prayer */
+        #prayer-viewer {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        #viewer-title {
+            color: var(--accent-color);
+            margin-top: 0;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+
+        #viewer-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            white-space: pre-line; /* Preserves line breaks in the text */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>ལྕང་ཟམ་ཏོག་འབྲིང་རིམ་སློབ་གྲྭ་བར་མའི་སྔ་ཕྱི་ཐུན་གྱི་རིམ་པ།</h1>
+            <p>Select a prayer below to begin reading.</p>
+        </header>
+
+        <div class="grid">
+            <div class="prayer-card" onclick="displayPrayer('morning')">
+                <span class="icon">🌅</span>
+                <span class="prayer-title">དྲོ་པའི་ཐུན་གྱི་རིམ་པ།</span>
+            </div>
+            
+            <div class="prayer-card" onclick="displayPrayer('meals')">
+                <span class="icon">🍞</span>
+                <span class="prayer-title">ཇ་མཆོད་དང་ལྟོ་མཆོད་ཀྱི་རིམ་པ།</span>
+            </div>
+
+            <div class="prayer-card" onclick="displayPrayer('evening')">
+                <span class="icon">🌙</span>
+                <span class="prayer-title">ཕྱི་རུའི་ཐུན་གྱི་རིམ་པ།</span>
+            </div>
+        </div>
+
+        <div id="prayer-viewer">
+            <h2 id="viewer-title"></h2>
+            <p id="viewer-content"></p>
+        </div>
+    </div>
+
+    <script>
+        // Database of prayers (You can expand this list)
+        const prayerDatabase = {
+            morning: {
+                title: "དྲོ་པའི་ཐུན།",
+                text: "Gratitude for the new day.\nMay this day bring wisdom, patience, and kindness to our students and staff.\nLet us learn diligently and support one another in our journey ahead.\nAmen."
+            },
+            meals: {
+                title: "Blessing for Meals",
+                text: "Bless the food before us, the family beside us, and the love between us.\nWe give thanks for the hands that prepared this meal and the resources that provided it.\nAmen."
+            },
+            evening: {
+                title: "Evening Prayer",
+                text: "As the day closes, we reflect on our actions and achievements.\nGrant peace to our community tonight.\nMay we rest deeply and wake refreshed for tomorrow.\nAmen."
+            }
+        };
+
+        // Function to change the displayed text dynamically
+        function displayPrayer(prayerKey) {
+            const viewer = document.getElementById('prayer-viewer');
+            const titleElement = document.getElementById('viewer-title');
+            const contentElement = document.getElementById('viewer-content');
+
+            const selectedPrayer = prayerDatabase[prayerKey];
+
+            if (selectedPrayer) {
+                titleElement.textContent = selectedPrayer.title;
+                contentElement.textContent = selectedPrayer.text;
+                viewer.style.display = 'block'; // Make the viewer visible
+                
+                // Smoothly scroll down to the text viewer for mobile users
+                viewer.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
